@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asmit Bairagi</title>
+  <meta name="claude:search" content="A one-page personal portfolio website for a computer science and AI student. A bold cobalt hero holds a live, clickable PageRank random-surfer animation; below are experience, clickable project cards with screenshots, achievements, skills and contact links with a copy-email button.">
+  <meta name="description" content="Asmit Bairagi: Computer Science and AI student at Newton School of Technology and Research Consultant at WorldQuant BRAIN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cobalt: #2234d8;
+      --cobalt-deep: #18239a;
+      --lime: #d6ff3d;
+      --paper: #fbfaf7;
+      --card: #ffffff;
+      --ink: #14151c;
+      --muted: #5b5f6b;
+      --line: #e4e2db;
+      --display: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; font: 16px/1.6 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); overflow-x: clip; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<style>
+  nav { position: fixed; inset: 0 0 auto; z-index: 10; transition: background .25s, box-shadow .25s; }
+  nav.solid { background: rgba(251, 250, 247, .94); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; text-decoration: none; color: #fff; }
+  .menu { display: flex; gap: 26px; }
+  .menu a { text-decoration: none; color: rgba(255,255,255,.8); font-weight: 500; font-size: .95rem; }
+  .menu a:hover { color: var(--lime); }
+  nav.solid .brand { color: var(--ink); }
+  nav.solid .menu a { color: var(--muted); }
+  nav.solid .menu a:hover { color: var(--cobalt); }
+  @media (max-width: 700px) { .menu { display: none; } }
+</style>
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">asmit.</a>
+    <div class="menu">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .hero { background: var(--cobalt); color: #fff; padding: 120px 0 72px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; inset: auto -10% -40% auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(214,255,61,.18), transparent 65%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .hello { font-weight: 500; color: var(--lime); margin: 0 0 12px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; margin: 0 0 20px; }
+  .rotator { display: inline-block; color: var(--lime); border-bottom: 4px solid var(--lime); min-height: 1.05em; }
+  .hero .lead { font-size: 1.12rem; color: rgba(255,255,255,.85); max-width: 520px; margin: 0 0 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid currentColor; cursor: pointer; font-size: .97rem; background: none; font-family: inherit; transition: transform .15s, background .15s, color .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .btn.lime { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .btn.light { color: #fff; }
+  .btn.light:hover { background: #fff; color: var(--cobalt); }
+
+  .lab { background: var(--cobalt-deep); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; padding: 18px; box-shadow: 0 30px 60px rgba(8, 12, 60, .35); }
+  .lab-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .lab-top b { font-family: var(--display); font-size: 1.05rem; }
+  .lab-top span { font-size: .85rem; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; }
+  #graph { width: 100%; height: 330px; display: block; cursor: pointer; touch-action: manipulation; }
+  .lab-note { font-size: .86rem; color: rgba(255,255,255,.75); margin: 4px 0 12px; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chipbtn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font: 600 .86rem Inter, sans-serif; cursor: pointer; }
+  .chipbtn:hover { background: rgba(255,255,255,.18); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+  .stat { border-top: 2px solid rgba(255,255,255,.3); padding-top: 14px; }
+  .stat b { display: block; font-family: var(--display); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .92rem; color: rgba(255,255,255,.8); }
+
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding-top: 100px; } #graph { height: 280px; } }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr; gap: 12px; } }
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hello">Hi, I'm Asmit Bairagi 👋</p>
+        <h1>I build things that explain how <span class="rotator" id="rotator">search engines</span> work.</h1>
+        <p class="lead">First-year Computer Science and AI student at Newton School of Technology, and a Research Consultant at WorldQuant BRAIN, where I design and test trading signals.</p>
+        <div class="actions">
+          <a class="btn lime" href="#projects">See my projects ↓</a>
+          <a class="btn light" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </div>
+      </div>
+
+      <div class="lab" aria-label="Live PageRank simulation">
+        <div class="lab-top"><b>PageRank, live</b><span id="moves">0 moves</span></div>
+        <canvas id="graph" aria-label="Six linked web pages; a dot hops between them and each page grows with its share of visits"></canvas>
+        <p class="lab-note" id="labNote">A random surfer hops between six pages. Pages grow as they get visited. Tap a page to see its score.</p>
+        <div class="lab-controls">
+          <button class="chipbtn" id="ff" type="button">Fast-forward 10,000 moves</button>
+          <button class="chipbtn" id="reset" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b data-count="4" data-prefix="#">#4</b><span>Peak worldwide rank, AQP Challenge</span></div>
+      <div class="stat"><b>Gold</b><span>Level on WorldQuant BRAIN</span></div>
+      <div class="stat"><b data-count="1500">1,500</b><span>Weekly alpha simulation target</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+  section { padding: 88px 0; }
+  .kicker { font-weight: 600; color: var(--cobalt); margin: 0 0 8px; }
+  section h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05; margin: 0 0 36px; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .project { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
+  .project:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(20, 21, 28, .12); }
+  .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #eef0ff; border-bottom: 1px solid var(--line); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s ease; }
+  .project:hover .shot img { transform: scale(1.04); }
+  .shot .open { position: absolute; right: 14px; bottom: 14px; background: var(--ink); color: #fff; font-weight: 600; font-size: .85rem; padding: 8px 14px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: .25s; }
+  .project:hover .open { opacity: 1; transform: none; }
+  .pbody { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .pbody h3 { font-size: 1.5rem; margin: 0 0 8px; }
+  .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .stretch { text-decoration: none; }
+  .pbody p { color: var(--muted); margin: 0 0 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .tag { font-size: .8rem; font-weight: 600; background: #eef0ff; color: var(--cobalt); padding: 4px 10px; border-radius: 999px; }
+  .plinks { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 2; }
+  .plinks a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: .93rem; text-decoration: none; border: 2px solid var(--ink); }
+  .plinks a.go { background: var(--ink); color: #fff; }
+  .plinks a:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .plinks a:focus-visible { outline-color: var(--cobalt); }
+  .course { font-size: .82rem; color: var(--muted); margin-top: 14px; position: relative; z-index: 2; }
+  @media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+</style>
+<main>
+<section id="projects">
+  <div class="wrap">
+    <p class="kicker reveal">Projects</p>
+    <h2 class="reveal">Two interactive explainers you can try right now.</h2>
+    <div class="projects" id="projectList"></div>
+  </div>
+</section>
+
+<style>
+  .exp { background: var(--ink); color: #fff; }
+  .exp .kicker { color: var(--lime); }
+  .role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 28px; }
+  .role h3 { font-size: 1.6rem; margin: 0 0 4px; }
+  .role .org { color: var(--lime); font-weight: 600; margin: 0 0 4px; }
+  .role .when { color: rgba(255,255,255,.6); font-size: .93rem; margin: 0; }
+  .role ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .role li { padding-left: 28px; position: relative; color: rgba(255,255,255,.88); }
+  .role li::before { content: "→"; position: absolute; left: 0; color: var(--lime); }
+  @media (max-width: 760px) { .role { grid-template-columns: 1fr; gap: 18px; } }
+</style>
+<section id="experience" class="exp">
+  <div class="wrap">
+    <p class="kicker reveal">Experience</p>
+    <h2 class="reveal">Researching trading signals at WorldQuant BRAIN.</h2>
+    <div class="role reveal">
+      <div>
+        <h3>Research Consultant</h3>
+        <p class="org">WorldQuant BRAIN</p>
+        <p class="when">Nov 2026 – Present · Remote</p>
+      </div>
+      <ul>
+        <li>Design and test quantitative trading signals (alphas) on WorldQuant's BRAIN simulation platform using market and fundamental data.</li>
+        <li>Work to a weekly target of 1,500 alpha simulations, using an automated alpha-generation tool to speed up testing.</li>
+        <li>Submit alphas across the Asia, USA and China regions, including the ASI PowerPool and NST China Alpha challenges.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  .awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .awards li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+  .awards .big { font-family: var(--display); font-weight: 700; font-size: 1.6rem; color: var(--cobalt); min-width: 64px; }
+  .awards b { display: block; }
+  .awards span { color: var(--muted); font-size: .93rem; }
+  .group { margin-bottom: 22px; }
+  .group p { margin: 0 0 10px; font-weight: 600; color: var(--muted); font-size: .9rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 500; transition: .15s; }
+  .chip:hover { background: var(--lime); border-color: var(--lime); transform: translateY(-2px); }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+<section id="skills">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <p class="kicker">Achievements</p>
+      <h2>Results so far.</h2>
+      <ul class="awards">
+        <li><span class="big">#4</span><div><b>Peak worldwide rank, AQP Challenge</b><span>Currently ranked 6</span></div></li>
+        <li><span class="big">Gold</span><div><b>Gold level, WorldQuant BRAIN</b><span>Certificate on LinkedIn</span></div></li>
+        <li><span class="big">5</span><div><b>Open-source pull requests</b><span>DL-Simplified deep-learning repository</span></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Skills</p>
+      <h2>What I work with.</h2>
+      <div class="group"><p>Languages</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">HTML &amp; CSS</span></div></div>
+      <div class="group"><p>Tools</p><div class="chips"><span class="chip">Git &amp; GitHub</span><span class="chip">Bash</span><span class="chip">GitHub Pages</span></div></div>
+      <div class="group"><p>Concepts</p><div class="chips"><span class="chip">Alpha research</span><span class="chip">PageRank</span><span class="chip">Tokenization</span><span class="chip">Embeddings</span><span class="chip">PCA</span><span class="chip">Cosine similarity</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+  .contact { background: var(--lime); padding: 88px 0 40px; }
+  .contact h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; margin: 0 0 16px; max-width: 760px; }
+  .contact p.lead { font-size: 1.1rem; margin: 0 0 28px; max-width: 560px; }
+  .contact .btn { color: var(--ink); }
+  .contact .btn.dark { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+  .contact .btn:hover { background: var(--ink); color: var(--lime); }
+  .email-line { margin-top: 18px; font-weight: 600; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 2px solid rgba(20,21,28,.15); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .9rem; }
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's build something together.</h2>
+    <p class="lead reveal">I'm open to internships in software, AI/ML and quant research. Email is the quickest way to reach me.</p>
+    <div class="actions reveal">
+      <button class="btn dark" id="copyEmail" type="button">Copy my email</button>
+      <a class="btn" href="https://www.linkedin.com/in/asmit-bairagi-936b0a42a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/asmitbairagi" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <p class="email-line">asmitbairagi8@gmail.com</p>
+    <footer><span>© 2026 Asmit Bairagi · Barasat, West Bengal</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+</section>
+
+<script>
+{
+  // ---------- Projects (edit links here) ----------
+  const projects = [
+    {
+      name: "Mini Google 1998",
+      img: "mini-google.jpg",
+      alt: "Mini Google comparing keyword-count results with PageRank results",
+      text: "Search six pages and watch two rankings disagree. A 100,000-step random surfer pushes a keyword-stuffed spam page from first place to last.",
+      tags: ["JavaScript", "PageRank", "Simulation"],
+      live: "https://asmitbairagi.github.io/mini-google/",
+      code: "https://github.com/asmitbairagi/mini-google"
+    },
+    {
+      name: "LLM Pipeline Explorer",
+      img: "llm-explorer.jpg",
+      alt: "LLM Pipeline Explorer plotting sentence embeddings in 3D",
+      text: "See how a language model reads text: build a vocabulary, tokenize a sentence, then plot sentence embeddings in 3D with PCA written from scratch.",
+      tags: ["JavaScript", "Embeddings", "PCA", "Transformers.js"],
+      live: "https://asmitbairagi.github.io/llm-pipeline-explorer/",
+      code: "https://github.com/asmitbairagi/llm-pipeline-explorer"
+    }
+  ];
+  document.getElementById("projectList").innerHTML = projects.map(p => `
+    <article class="project reveal">
+      <div class="shot"><img src="${p.img}" alt="${p.alt}" loading="lazy"><span class="open">Open live demo ↗</span></div>
+      <div class="pbody">
+        <h3><a class="stretch" href="${p.live}" target="_blank" rel="noopener">${p.name}</a></h3>
+        <p>${p.text}</p>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <div class="plinks">
+          <a class="go" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="${p.code}" target="_blank" rel="noopener">View code</a>
+        </div>
+        <div class="course">S&amp;AI course project</div>
+      </div>
+    </article>`).join("");
+
+  // ---------- Nav background on scroll ----------
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---------- Reveal on scroll + count-up ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  document.querySelectorAll("[data-count]").forEach(el => {
+    if (reduce) return;
+    const end = +el.dataset.count, pre = el.dataset.prefix || "", t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 1400), v = Math.round(end * (1 - (1 - k) ** 3));
+      el.textContent = pre + v.toLocaleString("en-IN");
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+
+  // ---------- Rotating word ----------
+  const words = ["search engines", "language models", "trading signals"];
+  const rot = document.getElementById("rotator");
+  let wi = 0;
+  if (!reduce) setInterval(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; }, 2600);
+
+  // ---------- Copy email ----------
+  const copyBtn = document.getElementById("copyEmail");
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("asmitbairagi8@gmail.com"); copyBtn.textContent = "Copied ✓"; }
+    catch { copyBtn.textContent = "Email shown below"; }
+    setTimeout(() => copyBtn.textContent = "Copy my email", 2000);
+  });
+
+  // ---------- Live PageRank random surfer ----------
+  // Same six pages and links as the Mini Google project.
+  const pages = [
+    { label: "food-guide", links: [1], x: .2, y: .25 },
+    { label: "best-pizza", links: [0, 2], x: .5, y: .5 },
+    { label: "canteen", links: [1, 3], x: .8, y: .22 },
+    { label: "recipes", links: [1, 4], x: .82, y: .78 },
+    { label: "cheap-eats", links: [1], x: .45, y: .88 },
+    { label: "pizza×10 (spam)", links: [0], x: .13, y: .72 }
+  ];
+  const canvas = document.getElementById("graph");
+  const ctx = canvas.getContext("2d");
+  const movesEl = document.getElementById("moves");
+  const note = document.getElementById("labNote");
+  let visits, total, cur, prev, hopT, selected = -1, W = 0, H = 0;
+
+  function reset() {
+    visits = pages.map(() => 1); total = pages.length;
+    cur = Math.floor(Math.random() * pages.length); prev = cur; hopT = 1; selected = -1;
+    note.textContent = "A random surfer hops between six pages. Pages grow as they get visited. Tap a page to see its score.";
+  }
+  function move() {
+    prev = cur;
+    const p = pages[cur];
+    cur = Math.random() < 0.15 ? Math.floor(Math.random() * pages.length) : p.links[Math.floor(Math.random() * p.links.length)];
+    visits[cur]++; total++;
+  }
+  const pos = i => ({ x: 34 + pages[i].x * (W - 68), y: 30 + pages[i].y * (H - 60) });
+  const radius = i => 10 + Math.sqrt(visits[i] / total) * 58;
+
+  function resize() {
+    const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1;
+    W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  const graphResize = new ResizeObserver(() => { resize(); draw(); });
+  graphResize.observe(canvas);
+
+  function arrow(a, b) {
+    const A = pos(a), B = pos(b), ang = Math.atan2(B.y - A.y, B.x - A.x), rb = radius(b) + 4;
+    const ex = B.x - Math.cos(ang) * rb, ey = B.y - Math.sin(ang) * rb;
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - 8 * Math.cos(ang - .4), ey - 8 * Math.sin(ang - .4));
+    ctx.lineTo(ex - 8 * Math.cos(ang + .4), ey - 8 * Math.sin(ang + .4));
+    ctx.closePath(); ctx.fill();
+  }
+  function draw() {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 1.5;
+    pages.forEach((p, i) => p.links.forEach(j => arrow(i, j)));
+    const best = visits.indexOf(Math.max(...visits));
+    pages.forEach((p, i) => {
+      const { x, y } = pos(i), r = radius(i);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = i === best ? "#d6ff3d" : (i === 5 ? "#ff6b6b" : "#ffffff");
+      ctx.globalAlpha = i === selected ? 1 : .9; ctx.fill(); ctx.globalAlpha = 1;
+      if (i === selected) { ctx.lineWidth = 3; ctx.strokeStyle = "#d6ff3d"; ctx.stroke(); ctx.lineWidth = 1.5; }
+      ctx.fillStyle = "#14151c"; ctx.font = "700 12px Inter, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText((visits[i] / total * 100).toFixed(1) + "%", x, y);
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "500 12px Inter, sans-serif";
+      ctx.fillText(p.label, x, y + r + 13);
+    });
+    // the surfer, gliding from the previous page to the current one
+    const A = pos(prev), B = pos(cur), k = Math.min(1, hopT), e = k * k * (3 - 2 * k);
+    ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * e, A.y + (B.y - A.y) * e, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#ff9f1c"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#14151c"; ctx.stroke(); ctx.lineWidth = 1.5;
+    movesEl.textContent = (total - pages.length).toLocaleString("en-IN") + " moves";
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    hopT += (now - last) / 420; last = now;
+    if (hopT >= 1.6) { move(); hopT = 0; }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  document.getElementById("ff").addEventListener("click", () => {
+    for (let i = 0; i < 10000; i++) move();
+    hopT = 1; draw();
+    note.textContent = "After many moves, best-pizza leads because four pages link to it. The spam page stays small: nobody links to it.";
+  });
+  document.getElementById("reset").addEventListener("click", () => { reset(); draw(); });
+  canvas.addEventListener("click", ev => {
+    const r = canvas.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let hit = -1;
+    pages.forEach((p, i) => { const q = pos(i); if (Math.hypot(q.x - mx, q.y - my) <= radius(i) + 8) hit = i; });
+    selected = hit;
+    if (hit >= 0) {
+      const inbound = pages.filter(p => p.links.includes(hit)).length;
+      note.textContent = `${pages[hit].label}: ${(visits[hit] / total * 100).toFixed(1)}% of visits. ${inbound} page${inbound === 1 ? " links" : "s link"} to it.`;
+    }
+    draw();
+  });
+
+  reset();
+  if (reduce) { for (let i = 0; i < 5000; i++) move(); draw(); } else requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
