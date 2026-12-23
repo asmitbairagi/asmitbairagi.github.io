@@ -63,7 +63,9 @@
   .hero { background: var(--cobalt); color: #fff; padding: 120px 0 72px; position: relative; overflow: hidden; }
   .hero::after { content: ""; position: absolute; inset: auto -10% -40% auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(214,255,61,.18), transparent 65%); pointer-events: none; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-  .hello { font-weight: 500; color: var(--lime); margin: 0 0 12px; }
+  .me { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .me img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid var(--lime); box-shadow: 0 10px 24px rgba(8, 12, 60, .3); flex: none; }
+  .hello { font-weight: 500; color: var(--lime); margin: 0; }
   .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; margin: 0 0 20px; }
   .rotator { display: inline-block; color: var(--lime); border-bottom: 4px solid var(--lime); min-height: 1.05em; }
   .hero .lead { font-size: 1.12rem; color: rgba(255,255,255,.85); max-width: 520px; margin: 0 0 30px; }
@@ -97,7 +99,10 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="hello">Hi, I'm Asmit Bairagi 👋</p>
+        <div class="me">
+          <img src="asmit.jpg" alt="Photo of Asmit Bairagi">
+          <p class="hello">Hi, I'm Asmit Bairagi 👋</p>
+        </div>
         <h1>I build things that explain how <span class="rotator" id="rotator">search engines</span> work.</h1>
         <p class="lead">First-year Computer Science and AI student at Newton School of Technology, and a Research Consultant at WorldQuant BRAIN, where I design and test trading signals.</p>
         <div class="actions">
