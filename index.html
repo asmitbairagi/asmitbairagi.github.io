@@ -135,7 +135,8 @@
   .kicker { font-weight: 600; color: var(--cobalt); margin: 0 0 8px; }
   section h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05; margin: 0 0 36px; }
 
-  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .project { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
   .project:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(20, 21, 28, .12); }
   .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #eef0ff; border-bottom: 1px solid var(--line); }
@@ -162,7 +163,7 @@
 <section id="projects">
   <div class="wrap">
     <p class="kicker reveal">Projects</p>
-    <h2 class="reveal">Two interactive explainers you can try right now.</h2>
+    <h2 class="reveal">Things I've built to understand how computers think.</h2>
     <div class="projects" id="projectList"></div>
   </div>
 </section>
@@ -279,22 +280,34 @@
       tags: ["JavaScript", "Embeddings", "PCA", "Transformers.js"],
       live: "https://asmitbairagi.github.io/llm-pipeline-explorer/",
       code: "https://github.com/asmitbairagi/llm-pipeline-explorer"
+    },
+    {
+      name: "Digital Detective",
+      img: "digital-detective.jpg",
+      alt: "Terminal running the Digital Detective number converter",
+      text: "A nine-mission investigation into how computers work: hardware, the terminal, operating systems, number systems, Git and networking, with a Python number converter.",
+      tags: ["Python", "Bash", "Git", "Networking"],
+      live: "",
+      code: "https://github.com/asmitbairagi/digital-detective-8051"
     }
   ];
-  document.getElementById("projectList").innerHTML = projects.map(p => `
+  document.getElementById("projectList").innerHTML = projects.map(p => {
+    const main = p.live || p.code;
+    return `
     <article class="project reveal">
-      <div class="shot"><img src="${p.img}" alt="${p.alt}" loading="lazy"><span class="open">Open live demo ↗</span></div>
+      <div class="shot"><img src="${p.img}" alt="${p.alt}" loading="lazy"><span class="open">${p.live ? "Open live demo ↗" : "View on GitHub ↗"}</span></div>
       <div class="pbody">
-        <h3><a class="stretch" href="${p.live}" target="_blank" rel="noopener">${p.name}</a></h3>
+        <h3><a class="stretch" href="${main}" target="_blank" rel="noopener">${p.name}</a></h3>
         <p>${p.text}</p>
         <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
         <div class="plinks">
-          <a class="go" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="${p.code}" target="_blank" rel="noopener">View code</a>
+          ${p.live ? `<a class="go" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="${p.code}" target="_blank" rel="noopener">View code</a>` : `<a class="go" href="${p.code}" target="_blank" rel="noopener">View on GitHub ↗</a>`}
         </div>
         <div class="course">S&amp;AI course project</div>
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
 
   // ---------- Nav background on scroll ----------
   const nav = document.getElementById("nav");
